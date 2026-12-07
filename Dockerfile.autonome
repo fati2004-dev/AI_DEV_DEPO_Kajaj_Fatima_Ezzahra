@@ -1,0 +1,13 @@
+# Extension (bonus TP6) : image autonome qui embarque le modèle, sans volume.
+#   docker build -f Dockerfile.autonome -t sentiment-api:autonome .
+#   docker run -p 8002:8000 sentiment-api:autonome
+#
+# .dockerignore exclut models/ (le modèle est normalement monté en volume) : un
+# « COPY models/sentiment.joblib » échoue donc avec « not found ». Plutôt que de retirer
+# models/ du .dockerignore, on passe le dossier comme second contexte nommé :
+#   docker build -f Dockerfile.autonome --build-context modele=./models -t sentiment-api:autonome .
+# Un contexte nommé n'est pas filtré par le .dockerignore de la racine.
+FROM sentiment-api:tp6
+
+ENV MODEL_PATH=/app/modele/sentiment.joblib
+COPY --from=modele --chown=appuser:appuser sentiment.joblib /app/modele/sentiment.joblib

@@ -1,0 +1,9 @@
+# Version 1 : naïve. Elle marche, mais chaque défaut est volontaire.
+# - COPY . . avant pip install : toute modification du code invalide le cache des dépendances ;
+# - sans .dockerignore, .venv, .env, .git... partent dans le contexte et dans l'image ;
+# - le processus tourne en root, pas de HEALTHCHECK.
+FROM python:3.12-slim
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements-api.txt
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]

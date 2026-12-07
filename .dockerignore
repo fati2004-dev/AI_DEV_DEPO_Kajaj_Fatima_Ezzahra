@@ -1,0 +1,37 @@
+# Contrôle de version et environnements locaux
+.git
+.dvc
+.venv
+.venv*
+venv
+# Caches Python et outils
+__pycache__
+**/__pycache__
+*.pyc
+**/*.pyc
+.pytest_cache
+.hypothesis
+.mypy_cache
+.ruff_cache
+.coverage
+# Secrets et configuration locale
+.env
+# Le modèle est monté en volume, les données et tests ne servent pas à l'exécution
+models/
+sentiment_app/models/*.joblib
+data/
+tests/
+mlruns/
+mlflow.db
+# Artefacts de construction du paquet
+build/
+dist/
+*.egg-info
+installateur/
+# Fichiers de documentation et de déploiement
+*.md
+docs/
+notebooks/
+etapes/
+docker-compose*.yml
+Dockerfile*

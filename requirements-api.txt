@@ -1,0 +1,11 @@
+# Dépendances d'exécution de l'API seule (image Docker, TP6).
+# requirements.txt contient aussi MLflow, DVC, Streamlit, sentence-transformers (torch)... :
+# l'installer dans l'image la ferait passer à plusieurs Go pour des outils inutiles à l'API.
+# scikit-learn est figé à la version qui a produit models/sentiment.joblib.
+fastapi==0.115.14
+uvicorn==0.30.6
+pydantic==2.14.3
+scikit-learn==1.5.2
+numpy==2.4.6
+scipy==1.17.1
+joblib==1.6.0

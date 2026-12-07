@@ -1,10 +1,24 @@
-"""Raccord entre l'API et le modèle entraîné au TP2."""
+"""Raccord entre l'API et le modèle entraîné au TP2.
 
+TP6 : le chemin du modèle vient de l'environnement (MODEL_PATH), pour que la même image
+Docker serve un modèle monté en volume (/models/sentiment.joblib) sans être reconstruite.
+"""
+
+import logging
+import os
+from pathlib import Path
 from typing import TypedDict
 
 from api.schemas import SentimentLabel
+from sentiment_app import predict as _predict_module
 from sentiment_app.predict import ModelSentiment, PredictionResult, charger_modele
 from sentiment_app.predict import predict as _predict
+
+logger = logging.getLogger("uvicorn.error")
+
+# Valeur affichée et journalisée ; la lecture effective se fait dans sentiment_app.predict,
+# qui consulte la même variable d'environnement.
+MODEL_PATH = Path(os.getenv("MODEL_PATH", str(_predict_module.chemin_modele())))
 
 SEUIL_ABSTENTION = 0.60
 ETIQUETTES: dict[ModelSentiment, SentimentLabel] = {
@@ -42,5 +56,7 @@ class SentimentClassifier:
 
 
 def load_model() -> SentimentClassifier:
-    """Construit le classifier utilisé par l'API."""
-    return SentimentClassifier()
+    """Construit le classifier utilisé par l'API ; échoue vite si le modèle est absent."""
+    classifier = SentimentClassifier()
+    logger.info("Modèle chargé depuis %s", _predict_module.MODELE)
+    return classifier

@@ -1,0 +1,5 @@
+# Dépendances de l'interface Streamlit seule (ui/Dockerfile, TP6).
+# L'interface n'a besoin ni de scikit-learn ni du modèle : elle appelle l'API en HTTP.
+streamlit==1.39.1
+pandas==2.2.3
+httpx==0.27.2

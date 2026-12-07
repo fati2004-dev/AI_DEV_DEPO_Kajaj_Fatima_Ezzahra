@@ -14,8 +14,15 @@ RACINE = Path(__file__).resolve().parent
 
 
 def chemin_modele() -> Path:
-    """Return the configured model path, defaulting to this project's model."""
-    return Path(os.environ.get("SENTIMENT_MODELE") or RACINE / "models" / "sentiment.joblib")
+    """Return the configured model path, defaulting to this project's model.
+
+    MODEL_PATH (TP6, conteneur Docker) a priorité sur SENTIMENT_MODELE (paquet installé).
+    """
+    return Path(
+        os.environ.get("MODEL_PATH")
+        or os.environ.get("SENTIMENT_MODELE")
+        or RACINE / "models" / "sentiment.joblib"
+    )
 
 
 MODELE = chemin_modele()
@@ -33,7 +40,8 @@ def charger_modele() -> Pipeline:
     if not MODELE.exists():
         raise FileNotFoundError(
             f"Modèle introuvable : {MODELE}. "
-            "Lancez python src/train.py ou indiquez son chemin dans SENTIMENT_MODELE."
+            "Lancez python src/train.py ou indiquez son chemin dans MODEL_PATH "
+            "(conteneur) ou SENTIMENT_MODELE (paquet installé)."
         )
     return cast(Pipeline, joblib.load(MODELE))
 
