@@ -1,5 +1,6 @@
 # Environnement Python
 .venv/
+.venv*/
 __pycache__/
 *.pyc
 *.egg-info/
@@ -16,6 +17,9 @@ models/*
 data/*
 !data/.gitkeep
 !data/sample_reviews.csv
+# DVC : on ignore le contenu de data/, mais on réinclut les empreintes .dvc
+!data/*.dvc
+!data/.gitignore
 mlruns/
 mlflow.db
 
@@ -41,9 +45,12 @@ htmlcov/
 # TP5
 !data/avis_exemple.csv
 
-# TP6
-*.egg-info/
-dist/
-build/
+# Paquet (roue et installateur)
 installateur/build/
 installateur/Output/
+
+# TP5 (MLflow et DVC) : data/prepared/ et models/sentiment.joblib sont des sorties DVC
+mlartifacts/
+
+# TP6 (Docker) : .env (ligne « Secrets » plus haut) ne doit jamais être versionné
+etapes/*.log

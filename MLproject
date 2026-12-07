@@ -1,0 +1,16 @@
+name: sentiment-app
+
+python_env: python_env.yaml
+
+entry_points:
+  prepare:
+    command: "python src/prepare.py"
+
+  train:
+    parameters:
+      ngram_max: {type: int, default: 2}
+      min_df: {type: int, default: 2}
+    command: "python src/train.py --ngram-max {ngram_max} --min-df {min_df}"
+
+  promote:
+    command: "python src/promote.py"

@@ -1,0 +1,16 @@
+# Paramètres du pipeline DVC (TP5 : MLflow et DVC).
+# dvc repro relance une étape seulement si ses paramètres ou ses dépendances changent.
+prepare:
+  test_size: 0.2      # même découpage que le TP2 : 232 avis d'entraînement, 58 de test
+  seed: 42
+  dedoublonner: false  # true : retire les 98 avis en double (voir docs/RAPPORT_TP5.md)
+
+train:
+  ngram_max: 2        # 1 = mots seuls, 2 = mots + bigrammes, 3 = jusqu'aux trigrammes
+  min_df: 2           # un terme doit apparaître dans au moins min_df avis
+  C: 1.0              # inverse de la régularisation de la régression logistique
+  seed: 42
+
+promote:
+  min_f1: 0.80        # seuil de promotion vers l'alias champion
+  model_name: sentiment
